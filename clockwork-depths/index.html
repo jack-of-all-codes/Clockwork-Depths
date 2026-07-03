@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clockwork Depths</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash"><h1>CLOCKWORK DEPTHS</h1><p>Build the machine. Equip your gear. Dive deep.</p><button onclick="startGame()">ENGAGE</button><button class="rst" onclick="localStorage.removeItem('cw-save-v4');location.reload()">HARD RESET</button></div>
+<div id="tooltip"><div class="tn"></div><div class="tt"></div><div class="te"></div><div class="tr"></div></div>
+<div id="screen-flash"></div>
+<div id="toast-container"></div>
+<div id="ach-overlay" onclick="if(event.target===this)closeAch()"><div id="ach-panel"><div class="ach-header"><h2>ACHIEVEMENTS</h2><button onclick="closeAch()">CLOSE</button></div><div id="ach-list"></div></div></div>
+<div id="shop-overlay" onclick="if(event.target===this)closeShop()"><div id="shop-panel"><div class="shop-header"><h2>SHOP</h2><span class="shop-gold" id="shop-gold">0g</span><button onclick="closeShop()">CLOSE</button></div><div id="shop-grid"></div><div id="shop-footer"><button class="reroll-btn" onclick="rerollShop()" id="reroll-btn">REROLL (50g)</button><div class="shop-info">Shop refreshes after each dive</div></div></div></div>
+
+<div id="run-summary-overlay" onclick="if(event.target===this)closeRunSummary()"><div id="run-summary-panel"></div></div>
+
+<div id="game-container">
+  <div id="top-bar">
+    <div id="game-title">CLOCKWORK</div>
+    <div class="sg"><span class="sl">DEPTH</span><span class="sval" id="d-depth" style="color:var(--copper2)">0</span></div>
+    <div class="tb-sep"></div>
+    <div class="sg sbar-group">
+      <span class="sl">HP</span>
+      <div class="sbar hp-bar"><div class="sfill" id="hp-bar" style="width:100%"></div><span class="stxt" id="hp-txt">300/300</span></div>
+    </div>
+    <div class="sg sbar-group">
+      <span class="sl">MP</span>
+      <div class="sbar mp-bar"><div class="sfill" id="mp-bar" style="width:100%"></div><span class="stxt" id="mp-txt">100/100</span></div>
+    </div>
+    <div class="sg sbar-group">
+      <span class="sl">XP</span>
+      <div class="sbar xp-bar"><div class="sfill" id="xp-bar" style="width:0%"></div><span class="stxt" id="xp-txt">0/100</span></div>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="sg"><span class="sl">LVL</span><span class="sval" id="d-lvl" style="color:var(--xp)">1</span></div>
+    <div class="sg"><span class="sl">GOLD</span><span class="sval" id="d-gold" style="color:var(--gold)">0</span></div>
+    <div class="tb-sep"></div>
+      <div class="sg"><span class="sl">ATK</span><span class="sval" id="d-atk" style="color:var(--legendary)">18</span></div>
+      <div class="sg"><span class="sl">DEF</span><span class="sval" id="d-def" style="color:var(--rare)">7</span></div>
+  </div>
+  <div id="left-panel" class="panel">
+    <div class="pheader"><span>Loadout</span></div>
+    <div id="equip-bar">
+      <div class="erow empty" data-slot="weapon" onclick="clickEquip('weapon')"><span class="ei" id="eq-icon-weapon"></span><div class="ed"><span class="es">Weapon</span><span class="en" style="color:#444">Empty</span></div></div>
+      <div class="erow empty" data-slot="armour" onclick="clickEquip('armour')"><span class="ei" id="eq-icon-armour"></span><div class="ed"><span class="es">Armour</span><span class="en" style="color:#444">Empty</span></div></div>
+      <div class="erow empty" data-slot="helmet" onclick="clickEquip('helmet')"><span class="ei" id="eq-icon-helmet"></span><div class="ed"><span class="es">Helmet</span><span class="en" style="color:#444">Empty</span></div></div>
+      <div class="erow empty" data-slot="boots" onclick="clickEquip('boots')"><span class="ei" id="eq-icon-boots"></span><div class="ed"><span class="es">Boots</span><span class="en" style="color:#444">Empty</span></div></div>
+    </div>
+    <div id="stats-mini">
+      <div class="si"><span>ATK</span><b id="sm-atk">18</b></div><div class="si"><span>DEF</span><b id="sm-def">7</b></div><div class="si"><span>HP</span><b id="sm-hp">300</b></div>
+      <div class="si"><span>MP</span><b id="sm-mp">100</b></div><div class="si"><span>CRIT</span><b id="sm-crit">5%</b></div><div class="si"><span>DODGE</span><b id="sm-dodge">5%</b></div>
+    </div>
+    <div class="pheader"><span>Gears</span><span id="inv-ct">0/40</span></div>
+    <div class="fbar">
+      <button class="fbtn act" onclick="setFilter('all',this)">ALL</button>
+      <button class="fbtn" onclick="setFilter('common',this)" style="color:var(--common)">C</button>
+      <button class="fbtn" onclick="setFilter('uncommon',this)" style="color:var(--uncommon)">U</button>
+      <button class="fbtn" onclick="setFilter('rare',this)" style="color:var(--rare)">R</button>
+      <button class="fbtn" onclick="setFilter('epic',this)" style="color:var(--epic)">E</button>
+      <button class="fbtn" onclick="setFilter('legendary',this)" style="color:var(--legendary)">L</button>
+      <button class="fbtn" onclick="setFilter('mythic',this)" style="color:var(--mythic)">M</button>
+      <button class="fbtn" onclick="setFilter('secret',this)" style="color:var(--secret)">S</button>
+      <button class="fbtn" onclick="setFilter('unknown',this)" style="color:var(--unknown)">?</button>
+    </div>
+    <div id="inv-grid"></div>
+    <div style="padding:4px 6px;border-top:1px solid var(--border);display:flex;gap:3px">
+      <button class="abtn" style="flex:1" onclick="scrapGear()">Scrap</button>
+      <button class="abtn" style="flex:1" onclick="equipBest()">Auto-Equip Best</button>
+    </div>
+  </div>
+  <div id="center-panel">
+    <canvas id="dungeon-canvas"></canvas>
+    <div id="enemy-hud"><div id="e-name"></div><div id="e-bar-wrap"><div id="e-bar"><div id="e-fill"></div></div><span id="e-hp"></span></div></div>
+    <button id="autobattle-btn" onclick="toggleAutobattle()" title="Autobattle">⚔</button>
+    <div id="room-msg" style="opacity:0"><div class="rtype"></div><div class="rdesc"></div></div>
+    <div id="ability-bar"></div>
+    <div id="frenzy-txt">FRENZY MODE</div>
+    <div id="frenzy-bar"><div id="frenzy-fill"></div></div>
+  </div>
+  <div id="right-panel" class="panel">
+    <div class="pheader"><span>Heart Machine</span><span id="m-ct">0/16</span></div>
+    <div id="m-grid"></div>
+    <div id="m-stats">
+      <div class="msrow"><span>Size</span><b id="ms-size">4</b></div>
+      <div class="msrow"><span>Enemies</span><b id="ms-enemies">Low</b></div>
+      <div class="msrow"><span>Loot</span><b id="ms-loot">Basic</b></div>
+      <div class="msrow"><span>Curse</span><b id="ms-curse">0%</b></div>
+      <div class="msrow"><span>Gold</span><b id="ms-gold">x1.0</b></div>
+      <div class="msrow"><span>XP</span><b id="ms-xp">x1.0</b></div>
+      <div class="msrow"><span>Drop Rate</span><b id="ms-drop">0%</b></div>
+      <div class="msrow"><span>Power</span><b id="ms-power">0</b></div>
+    </div>
+    <div id="drop-info">
+      <div class="di-title">DROP RATES</div>
+      <div class="di-row"><span class="di-rname"><span class="di-dot" style="background:var(--common)"></span>Common</span><span class="di-pct" id="dr-common" style="color:var(--common)">0%</span></div>
+      <div class="di-row"><span class="di-rname"><span class="di-dot" style="background:var(--uncommon)"></span>Uncommon</span><span class="di-pct" id="dr-uncommon" style="color:var(--uncommon)">0%</span></div>
+      <div class="di-row"><span class="di-rname"><span class="di-dot" style="background:var(--rare)"></span>Rare</span><span class="di-pct" id="dr-rare" style="color:var(--rare)">0%</span></div>
+      <div class="di-row"><span class="di-rname"><span class="di-dot" style="background:var(--epic)"></span>Epic</span><span class="di-pct" id="dr-epic" style="color:var(--epic)">0%</span></div>
+      <div class="di-row"><span class="di-rname"><span class="di-dot" style="background:var(--legendary)"></span>Legendary</span><span class="di-pct" id="dr-legendary" style="color:var(--legendary)">0%</span></div>
+      <div class="di-row"><span class="di-rname"><span class="di-dot" style="background:var(--mythic)"></span>Mythic</span><span class="di-pct" id="dr-mythic" style="color:var(--mythic)">0%</span></div>
+      <div class="di-row"><span class="di-rname"><span class="di-dot" style="background:var(--secret)"></span>Secret</span><span class="di-pct" id="dr-secret" style="color:var(--secret)">0%</span></div>
+      <div class="di-row"><span class="di-rname"><span class="di-dot" style="background:var(--unknown)"></span>Unknown</span><span class="di-pct" id="dr-unknown" style="color:var(--unknown)">0%</span></div>
+    </div>
+  </div>
+  <div id="bottom-panel">
+    <div id="act-panel">
+      <button class="abtn" id="btn-dive" onclick="startDive()">DIVE (D)</button>
+      <button class="abtn" id="btn-retreat" onclick="retreat()" disabled>RETREAT (R)</button>
+      <button class="abtn" id="btn-combat" onclick="doCombat()" disabled>ATTACK (A)</button>
+      <button class="abtn" id="btn-flee" onclick="doFlee()" disabled>FLEE (F)</button>
+      <button class="abtn" id="btn-loot" onclick="doLoot()" disabled>LOOT (L)</button>
+      <button class="abtn" id="btn-shop" onclick="openShop()">SHOP (B)</button>
+      <button class="abtn" id="btn-next" onclick="nextRoom()" disabled style="grid-column:1/-1">NEXT (Space)</button>
+      <button class="abtn ach-btn" id="abtn-ach" onclick="openAch()"><span class="ach-badge" id="ach-badge"></span>ACHIEVEMENTS (J)</button>
+    </div>
+    <div id="event-log"><div class="le li">Welcome to Clockwork Depths. Equip gear, place cogs in the Heart Machine, then dive.</div></div>
+    <div id="detail-panel"><h3 style="color:#555">Select an item</h3></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="gear.js"></script>
+<script src="dungeon.js"></script>
+<script src="combat.js"></script>
+<script src="shop.js"></script>
+<script src="achievements.js"></script>
+<script src="ui.js"></script>
+<script src="canvas.js"></script>
+</body>
+</html>
