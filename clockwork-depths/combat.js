@@ -422,7 +422,8 @@ function enemyAtk(e, onDone) {
         return;
     }
 
-    var dmg = Math.max(1, Math.round(e.atk * (e.atk + 12) / (e.atk + p.def + 12)));
+    var mitigated = e.atk * (e.atk + 12) / (e.atk + p.def + 12);
+    var dmg = Math.max(1, Math.round(Math.max(mitigated, e.atk * DEF_MIN_DMG_FRAC)));
 
     if (S.abilityShield) {
         dmg = Math.round(dmg * 0.5);

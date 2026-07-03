@@ -1,5 +1,6 @@
 var MAX_INV = 40;
 var MACH_SIZE = 16;
+var DEF_MIN_DMG_FRAC = 0.45; // enemy always lands at least this fraction of its raw attack, regardless of player DEF
 
 var RARITIES = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'secret', 'unknown'];
 
@@ -90,7 +91,7 @@ var EQUIP_TYPES = [
         name: 'Armour',
         icon: EQUIP_ICONS.armour,
         slot: 'armour',
-        stats: { hp: [60, 160], def: [8, 22] },
+        stats: { hp: [25, 60], def: [4, 10] },
         desc: 'Heavy plating for protection.'
     },
     {
@@ -98,7 +99,7 @@ var EQUIP_TYPES = [
         name: 'Helmet',
         icon: EQUIP_ICONS.helmet,
         slot: 'helmet',
-        stats: { hp: [30, 80], def: [4, 12], mp: [25, 60] },
+        stats: { hp: [12, 30], def: [2, 6], mp: [25, 60] },
         desc: 'Guardian headgear.'
     },
     {
@@ -106,7 +107,7 @@ var EQUIP_TYPES = [
         name: 'Boots',
         icon: EQUIP_ICONS.boots,
         slot: 'boots',
-        stats: { def: [4, 10], dodge: [5, 14] },
+        stats: { def: [2, 5], dodge: [5, 14] },
         desc: 'Speed and evasion.'
     }
 ];

@@ -12,14 +12,14 @@ function snd(t) {
         if (audioCtx.state === 'suspended') audioCtx.resume();
         var n = audioCtx.currentTime;
 
-        function osc(f, tp, dur, ef) {
+        function osc(f, tp, dur, ef, gain) {
             var o = audioCtx.createOscillator();
             var g = audioCtx.createGain();
             o.type = tp;
             o.frequency.setValueAtTime(f, n);
             if (ef) o.frequency.exponentialRampToValueAtTime(ef, n + dur);
             g.gain.setValueAtTime(0, n);
-            g.gain.linearRampToValueAtTime(0.1, n + 0.02);
+            g.gain.linearRampToValueAtTime(gain == null ? 0.1 : gain, n + 0.02);
             g.gain.exponentialRampToValueAtTime(0.001, n + dur);
             o.connect(g).connect(audioCtx.destination);
             o.start(n);
@@ -96,6 +96,10 @@ function snd(t) {
             arp([523, 659, 784, 1047, 1318], 'sine', 0.07, 0.1);
         } else if (t === 'dodge') {
             osc(800, 'sine', 0.06, 1200);
+        } else if (t === 'hover') {
+            osc(680, 'triangle', 0.03, 1000, 0.02);
+        } else if (t === 'click') {
+            osc(320, 'square', 0.05, 180, 0.05);
         }
     } catch (e) {}
 }
