@@ -1,4 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/orbitron-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/orbitron-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('assets/fonts/orbitron-900.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Share Tech Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/share-tech-mono-400.woff2') format('woff2');
+}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a2e;--copper:#b87333;--copper2:#d4956b;--brass:#c9a94e;--gold:#ffd700;--mythic:#ff3366;--legendary:#ff8c00;--epic:#a855f7;--rare:#3b82f6;--uncommon:#22c55e;--common:#9ca3af;--secret:#00e5ff;--unknown:#e040fb;--hp:#ef4444;--mp:#3b82f6;--xp:#facc15}
 body{background:var(--bg);color:#ddd;font-family:'Share Tech Mono',monospace;overflow:hidden;height:100vh;width:100vw;user-select:none;font-size:13px}
