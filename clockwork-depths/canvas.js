@@ -1824,8 +1824,8 @@ function startGame() {
     document.getElementById('splash').style.display = 'none';
     initAudio();
     if (!loadGame()) {
-        S.hp = 300;
-        S.maxHp = 300;
+        S.hp = 90;
+        S.maxHp = 90;
         S.mp = 100;
         S.maxMp = 100;
         S.level = 1;

@@ -1,6 +1,6 @@
 var S = {
-    hp: 300,
-    maxHp: 300,
+    hp: 90,
+    maxHp: 90,
     mp: 100,
     maxMp: 100,
     xp: 0,
@@ -19,7 +19,7 @@ var S = {
     mach: new Array(MACH_SIZE).fill(null),
     equip: { weapon: null, armour: null, helmet: null, boots: null },
     mStats: { size: 4, enemyDen: 0, lootQ: 0, curse: 0, goldMul: 1, xpMul: 1, dropRate: 0, power: 0 },
-    pStats: { atk: 15, def: 5, hp: 250, mp: 80, crit: 5, dodge: 5 },
+    pStats: { atk: 15, def: 4, hp: 90, mp: 80, crit: 5, dodge: 5 },
     inDive: false,
     curRoom: 0,
     rooms: [],
@@ -54,13 +54,13 @@ function eqScore(eq) {
 }
 
 function recalcStats() {
-    S.maxHp = 300 + (S.level - 1) * 25 + eqStat('hp');
+    S.maxHp = 90 + (S.level - 1) * 10 + eqStat('hp');
     S.maxMp = 100 + (S.level - 1) * 8 + eqStat('mp');
     S.hp = Math.min(S.hp, S.maxHp);
     S.mp = Math.min(S.mp, S.maxMp);
     S.pStats = {
         atk: 15 + (S.level - 1) * 3.5 + eqStat('atk'),
-        def: 6 + (S.level - 1) * 1.5 + eqStat('def'),
+        def: 4 + (S.level - 1) * 0.8 + eqStat('def'),
         hp: S.maxHp,
         mp: S.maxMp,
         crit: Math.round((5 + (S.level - 1) * 0.3 + eqStat('crit')) * 10) / 10,

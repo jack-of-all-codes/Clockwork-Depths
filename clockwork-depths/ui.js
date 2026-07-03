@@ -1,4 +1,29 @@
 var _uiCache = null;
+var _uiHoverTarget = null;
+var _uiSfxSelector = 'button, [onclick], .erow, .ability-slot, .fbtn, .abtn, .gslot, .mslot, .shop-item';
+
+document.addEventListener('mouseover', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest(_uiSfxSelector) : null;
+    if (!el) return;
+    if (_uiHoverTarget === el) return;
+    _uiHoverTarget = el;
+    snd('hover');
+});
+
+document.addEventListener('mouseout', function (e) {
+    if (!_uiHoverTarget) return;
+    if (!e.target || !e.target.closest) return;
+    var el = e.target.closest(_uiSfxSelector);
+    if (el !== _uiHoverTarget) return;
+    var rt = e.relatedTarget;
+    if (rt && _uiHoverTarget.contains(rt)) return;
+    _uiHoverTarget = null;
+});
+
+document.addEventListener(window.PointerEvent ? 'pointerdown' : 'mousedown', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest(_uiSfxSelector) : null;
+    if (el) snd('click');
+});
 
 function _cacheUI() {
     if (_uiCache) return _uiCache;
